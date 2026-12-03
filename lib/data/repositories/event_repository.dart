@@ -8,7 +8,10 @@ class EventRepository {
 
   final AssetBundle _bundle;
 
-  static const assetPath = 'assets/content/event.json';
+  /// Nombre versionado a propósito. Chrome guardó `event.json` con
+  /// `Cache-Control: immutable` (un año) y no vuelve a pedirlo. El
+  /// contenido sigue siendo el mismo; cambia la URL que pide la app.
+  static const assetPath = 'assets/content/event.v2.json';
 
   Future<EventContent> load() async {
     final raw = await _bundle.loadString(assetPath);

@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mutta_web/data/repositories/event_repository.dart';
 
 import 'support/harness.dart';
 
@@ -6,6 +7,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test('el JSON conserva los textos de MUTTÖ', () async {
+    expect(EventRepository.assetPath, 'assets/content/event.v2.json');
     final content = await loadEventContent();
     expect(content.event.name, 'MUTTÖ');
     expect(content.chrome.brand, 'MUTTÖ');

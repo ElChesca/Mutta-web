@@ -29,7 +29,7 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/content/event.json
+    - assets/content/event.v2.json
     - assets/images/
     - assets/brand/
     - assets/videos/

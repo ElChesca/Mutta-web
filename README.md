@@ -37,7 +37,7 @@ Hay tests de texto del JSON, el countdown y el FAQ.
 ## Arquitectura
 
 - `lib/core`: `ThemeData`, `ColorScheme` y `MuttaTokens` (`ThemeExtension`) con color, spacing, radios y glow. Los widgets leen el tema; no hardcodean la paleta.
-- `lib/data`: `assets/content/event.json`, modelos `json_serializable` y `EventRepository`.
+- `lib/data`: `assets/content/event.v2.json`, modelos `json_serializable` y `EventRepository`.
 - `lib/features/landing`: presentación, notifiers de Riverpod (countdown, FAQ, menú móvil, newsletter) y navegación por scroll.
 - `go_router` publica la landing en `/`.
 
@@ -55,7 +55,7 @@ El build corre **en Vercel**. No hace falta subir `build/web`.
    - `installCommand`: `bash scripts/vercel-build.sh install` — clona Flutter stable (`git clone --depth 1 -b stable`), `flutter config --enable-web`, `flutter pub get` y `build_runner` si el proyecto lo declara.
    - `buildCommand`: `bash scripts/vercel-build.sh build` — `flutter build web --release`.
 6. `outputDirectory` es `build/web`. El rewrite `/(.*) → /index.html` deja funcionar la path URL strategy: un refresh en cualquier ruta sirve la app. Los archivos que sí existen (`assets/`, `canvaskit/`, JS) se sirven antes del rewrite.
-7. Caché: las imágenes bajo `assets/` y `canvaskit/` salen con `Cache-Control: public, max-age=31536000, immutable`. `event.json`, `AssetManifest.bin`, `AssetManifest.bin.json` y `AssetManifest.json` no: cambian de contenido sin cambiar de nombre, así que van con `no-cache, no-store, must-revalidate`. Igual `index.html`, `/`, `flutter_bootstrap.js`, `flutter_service_worker.js`, `flutter.js`, `main.dart.js` y `version.json`. Vercel usa el header más específico.
+7. Caché: las imágenes bajo `assets/` y `canvaskit/` salen con `Cache-Control: public, max-age=31536000, immutable`. El evento se publica como `event.v2.json` porque `event.json` quedó guardado un año como `immutable` y el navegador no lo vuelve a pedir. `event.v2.json`, `event.json`, `AssetManifest.bin`, `AssetManifest.bin.json` y `AssetManifest.json` salen con `no-cache, no-store, must-revalidate`. Igual `index.html`, `/`, `flutter_bootstrap.js`, `flutter_service_worker.js`, `flutter.js`, `main.dart.js` y `version.json`. Vercel usa el header más específico.
 8. El `<link rel="manifest">` lleva `crossorigin="use-credentials"` para que el manifest cargue en los previews con Deployment Protection.
 
 En local, el mismo pipeline completo es:
