@@ -65,6 +65,24 @@
       ]
     },
     {
+      "source": "/assets/assets/content/event.v2.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/assets/content/event.v2.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    },
+    {
       "source": "/canvaskit/(.*)",
       "headers": [
         {

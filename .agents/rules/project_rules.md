@@ -25,5 +25,5 @@ description: Reglas fundamentales de arquitectura, Git workflow y Flutter para M
 - Fondo violeta casi negro: `#141118`. Acento sol: `#F6A34C`. Textos: crema `#F6F2E7`. Secundario: `#B7AFA6`. Agua del isotipo: `#2C2336`.
 
 ## 4. Assets y Multimedia
-- Contenidos del evento en `assets/content/event.json`.
+- Contenidos del evento en `assets/content/event.v2.json`. No volver a `event.json`: esa URL quedó cacheada como `immutable`.
 - Para videos de fondo en Flutter Web: obligatorio `volume = 0` (muted) y `loop = true` para compatibilidad de autoplay en navegadores.

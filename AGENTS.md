@@ -91,7 +91,8 @@ lib/
 ## 6. Manejo de Contenido y Multimedia
 
 * **Textos y datos del evento:**
-  * Están desacoplados en `assets/content/event.json`.
+  * Están desacoplados en `assets/content/event.v2.json`.
+  * El sufijo existe para que el navegador no reutilice la copia `immutable` de `event.json`. No vuelvas a ese nombre.
   * Modificaciones en fechas, links de Instagram, DJs o textos del Hero deben actualizarse allí.
 * **Videos y Assets pesados:**
   * Para video de fondo en Flutter Web, **es obligatorio `volume = 0` (silenciado) y `loop = true`** para permitir `autoplay` en Chrome, Safari e iOS.
