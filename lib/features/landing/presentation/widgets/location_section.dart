@@ -44,12 +44,25 @@ class LocationSection extends StatelessWidget {
             TextRunsView(location.body, role: context.texts.bodyLarge),
             SizedBox(height: tokens.spacing.lg),
             _VenueMap(location: location, onOpen: () => _openViewer(context)),
-            SizedBox(height: tokens.spacing.lg),
-            MuttaButton(
-              label: location.mapCta,
-              variant: MuttaButtonVariant.secondary,
-              expand: viewport.compact,
-              onPressed: onOpenMap,
+            SizedBox(height: tokens.spacing.md),
+            Wrap(
+              spacing: tokens.spacing.sm,
+              runSpacing: tokens.spacing.sm,
+              children: [
+                MuttaButton(
+                  label: location.mapZoomCta,
+                  icon: muttaIcon('fullscreen'),
+                  variant: MuttaButtonVariant.tonal,
+                  onPressed: () => _openViewer(context),
+                ),
+                MuttaButton(
+                  label: location.mapCta,
+                  icon: muttaIcon('near_me'),
+                  hint: 'Se abre en una pestaña nueva',
+                  variant: MuttaButtonVariant.tonal,
+                  onPressed: onOpenMap,
+                ),
+              ],
             ),
           ],
         ),
@@ -67,36 +80,24 @@ class _VenueMap extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    final radius = BorderRadius.circular(tokens.radii.sm);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        DecoratedBox(
-          decoration: BoxDecoration(
-            border: Border.all(color: tokens.borderCard),
-            borderRadius: radius,
-          ),
-          child: ClipRRect(
-            borderRadius: radius,
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: onOpen,
-              child: _DeferredAsset(
-                asset: location.mapImage,
-                alt: location.mapAlt,
-                aspectRatio: _mapAspect,
-              ),
-            ),
+    final radius = BorderRadius.circular(tokens.radii.card);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        border: Border.all(color: tokens.borderCard),
+        borderRadius: radius,
+      ),
+      child: ClipRRect(
+        borderRadius: radius,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onOpen,
+          child: _DeferredAsset(
+            asset: location.mapImage,
+            alt: location.mapAlt,
+            aspectRatio: _mapAspect,
           ),
         ),
-        SizedBox(height: tokens.spacing.md),
-        MuttaButton(
-          label: location.mapZoomCta,
-          variant: MuttaButtonVariant.secondary,
-          expand: context.viewport.compact,
-          onPressed: onOpen,
-        ),
-      ],
+      ),
     );
   }
 }

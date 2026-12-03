@@ -31,6 +31,7 @@ IconData muttaIcon(String name) {
     'volume_off' => Icons.volume_off,
     'explore' => Icons.explore,
     'open_in_new' => Icons.open_in_new,
+    'fullscreen' => Icons.fullscreen,
     'event' => Icons.event,
     'add' => Icons.add,
     'remove' => Icons.remove,

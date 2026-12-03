@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:mutta_web/core/icons/mutta_icons.dart';
 import 'package:mutta_web/core/layout/content_frame.dart';
 import 'package:mutta_web/core/theme/mutta_theme.dart';
 import 'package:mutta_web/core/widgets/brand_text.dart';
@@ -48,7 +49,12 @@ class ClosingBand extends StatelessWidget {
                 textAlign: TextAlign.center,
               ),
               SizedBox(height: tokens.spacing.lg),
-              MuttaButton(label: cta, onPressed: onTickets),
+              MuttaButton(
+                label: cta,
+                icon: muttaIcon('open_in_new'),
+                hint: 'Se abre en una pestaña nueva',
+                onPressed: onTickets,
+              ),
             ],
           ),
         ),

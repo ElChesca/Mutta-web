@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:mutta_web/core/icons/mutta_icons.dart';
 import 'package:mutta_web/core/layout/content_frame.dart';
 import 'package:mutta_web/core/theme/mutta_theme.dart';
 import 'package:mutta_web/core/widgets/brand_text.dart';
@@ -41,8 +42,8 @@ class HeroSection extends StatelessWidget {
                 children: [
                   BrandText(
                     hero.badge,
-                    role: BrandRole.labelMd,
-                    color: context.colors.onSurfaceVariant,
+                    role: BrandRole.kicker,
+                    color: context.colors.onSurface,
                     textAlign: TextAlign.center,
                   ),
                   SizedBox(height: tokens.spacing.lg),
@@ -50,7 +51,7 @@ class HeroSection extends StatelessWidget {
                   SizedBox(height: tokens.spacing.md),
                   BrandText(
                     hero.edition,
-                    role: BrandRole.labelMd,
+                    role: BrandRole.kicker,
                     color: context.colors.primary,
                     textAlign: TextAlign.center,
                   ),
@@ -76,6 +77,8 @@ class HeroSection extends StatelessWidget {
                   SizedBox(height: tokens.spacing.xl),
                   MuttaButton(
                     label: hero.primaryCta,
+                    icon: muttaIcon('open_in_new'),
+                    hint: 'Se abre en una pestaña nueva',
                     onPressed: onTickets,
                     padding: EdgeInsets.symmetric(
                       horizontal: tokens.spacing.xl,

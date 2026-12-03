@@ -6,12 +6,14 @@ class AssetCover extends StatelessWidget {
     required this.asset,
     required this.alt,
     this.fit = BoxFit.cover,
+    this.alignment = Alignment.center,
     super.key,
   });
 
   final String asset;
   final String alt;
   final BoxFit fit;
+  final Alignment alignment;
 
   @override
   Widget build(BuildContext context) {
@@ -21,6 +23,7 @@ class AssetCover extends StatelessWidget {
       child: Image.asset(
         asset,
         fit: fit,
+        alignment: alignment,
         excludeFromSemantics: true,
         gaplessPlayback: true,
         errorBuilder: (context, error, stackTrace) {

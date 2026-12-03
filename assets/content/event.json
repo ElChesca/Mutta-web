@@ -13,7 +13,8 @@
     "startsAt": "2026-12-19T17:00:00-03:00",
     "instagramUrl": "https://instagram.com/mutta.sl",
     "instagramHandle": "@mutta.sl",
-    "mapsUrl": "https://maps.google.com/?q=Boxes+Potrero+de+los+Funes+San+Luis"
+    "mapsUrl": "https://maps.google.com/?q=Boxes+Potrero+de+los+Funes+San+Luis",
+    "ticketsUrl": "https://tuentrada.com/muttaexp-sl"
   },
   "navigation": [
     {
@@ -81,8 +82,8 @@
       "name": "Mariano Mellino",
       "tags": "Progressive house",
       "bio": "",
-      "image": "assets/images/mariano.webp",
-      "imageAlt": "Mariano Mellino",
+      "image": "assets/images/mellino-atardecer.webp",
+      "imageAlt": "Mariano Mellino frente al lago, con el atardecer y las sierras detrás",
       "previewTitle": "",
       "previewLive": "",
       "previewTrack": ""
@@ -152,7 +153,9 @@
     "lead": "Hoy te presentamos la Experiencia General y todo lo que incluye.",
     "title": "Experiencia General",
     "subtitle": "El corazón de MUTTÖ.",
-    "body": "Un espacio para disfrutar del sunset, descubrir activaciones de marcas, recorrer barras de tragos y vinos, explorar propuestas gastronómicas, llevarte fotos y vivir los mejores shows en vivo."
+    "body": "Un espacio para disfrutar del sunset, descubrir activaciones de marcas, recorrer barras de tragos y vinos, explorar propuestas gastronómicas, llevarte fotos y vivir los mejores shows en vivo.",
+    "image": "assets/images/experiencia-general.webp",
+    "imageAlt": "Lago y sierras de Potrero de los Funes al anochecer, con el quincho del predio"
   },
   "faq": {
     "eyebrow": "Preguntas",

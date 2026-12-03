@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -81,13 +83,8 @@ class _LandingPageState extends ConsumerState<LandingPage> {
     }
   }
 
-  void _tickets() {
-    // TODO(mutta): conectar la pasarela de pago oficial cuando esté definida.
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('TODO: la venta de entradas todavía no está conectada.'),
-      ),
-    );
+  void _buy(String url) {
+    unawaited(_open(url));
   }
 
   @override
@@ -133,7 +130,8 @@ class _LandingPageState extends ConsumerState<LandingPage> {
                                   child: HeroSection(
                                     hero: event.hero,
                                     tagline: event.tagline,
-                                    onTickets: _tickets,
+                                    onTickets: () =>
+                                        _buy(event.event.ticketsUrl),
                                     onNext: () => _scrollTo('facts'),
                                   ),
                                 ),
@@ -156,11 +154,14 @@ class _LandingPageState extends ConsumerState<LandingPage> {
                                     onOpenMap: () => _open(event.event.mapsUrl),
                                   ),
                                 ),
-                                ExperienceSection(experience: event.experience),
+                                ExperienceSection(
+                                  experience: event.experience,
+                                  brand: event.event.name,
+                                ),
                                 ClosingBand(
                                   title: event.footer.quote,
                                   cta: event.hero.primaryCta,
-                                  onTickets: _tickets,
+                                  onTickets: () => _buy(event.event.ticketsUrl),
                                 ),
                                 SiteFooter(
                                   footer: event.footer,
@@ -182,7 +183,7 @@ class _LandingPageState extends ConsumerState<LandingPage> {
                             chrome: event.chrome,
                             navigation: event.navigation,
                             onNavigate: _scrollTo,
-                            onBuy: _tickets,
+                            onBuy: () => _buy(event.event.ticketsUrl),
                           ),
                         ),
                       ),
@@ -193,7 +194,7 @@ class _LandingPageState extends ConsumerState<LandingPage> {
                           bottom: 0,
                           child: MobileChrome(
                             cta: event.hero.primaryCta,
-                            onBuy: _tickets,
+                            onBuy: () => _buy(event.event.ticketsUrl),
                           ),
                         ),
                     ],

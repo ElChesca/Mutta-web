@@ -14,6 +14,7 @@ enum BrandRole {
   labelLg,
   labelMd,
   labelSm,
+  kicker,
 }
 
 class BrandText extends StatelessWidget {
@@ -35,7 +36,10 @@ class BrandText extends StatelessWidget {
   final bool heading;
 
   bool get _upper => switch (role) {
-    BrandRole.labelLg || BrandRole.labelMd || BrandRole.labelSm => true,
+    BrandRole.labelLg ||
+    BrandRole.labelMd ||
+    BrandRole.labelSm ||
+    BrandRole.kicker => true,
     BrandRole.display ||
     BrandRole.edition ||
     BrandRole.headlineLg ||
@@ -69,6 +73,10 @@ class BrandText extends StatelessWidget {
       BrandRole.labelLg => texts.labelLarge,
       BrandRole.labelMd => texts.labelMedium,
       BrandRole.labelSm => texts.labelSmall,
+      BrandRole.kicker => kickerStyle(
+        compact: context.viewport.compact,
+        color: color ?? context.colors.onSurface,
+      ),
     }?.copyWith(color: color);
     final text = Text(
       _upper ? data.toUpperCase() : data,

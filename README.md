@@ -55,7 +55,7 @@ El build corre **en Vercel**. No hace falta subir `build/web`.
    - `installCommand`: `bash scripts/vercel-build.sh install` — clona Flutter stable (`git clone --depth 1 -b stable`), `flutter config --enable-web`, `flutter pub get` y `build_runner` si el proyecto lo declara.
    - `buildCommand`: `bash scripts/vercel-build.sh build` — `flutter build web --release`.
 6. `outputDirectory` es `build/web`. El rewrite `/(.*) → /index.html` deja funcionar la path URL strategy: un refresh en cualquier ruta sirve la app. Los archivos que sí existen (`assets/`, `canvaskit/`, JS) se sirven antes del rewrite.
-7. Caché: `assets/` y `canvaskit/` salen con `Cache-Control: public, max-age=31536000, immutable`. `index.html`, `/`, `flutter_bootstrap.js`, `flutter_service_worker.js`, `flutter.js`, `main.dart.js` y `version.json` salen con `no-cache` porque esos nombres no cambian entre deploys.
+7. Caché: las imágenes bajo `assets/` y `canvaskit/` salen con `Cache-Control: public, max-age=31536000, immutable`. `event.json`, `AssetManifest.bin`, `AssetManifest.bin.json` y `AssetManifest.json` no: cambian de contenido sin cambiar de nombre, así que van con `no-cache, no-store, must-revalidate`. Igual `index.html`, `/`, `flutter_bootstrap.js`, `flutter_service_worker.js`, `flutter.js`, `main.dart.js` y `version.json`. Vercel usa el header más específico.
 8. El `<link rel="manifest">` lleva `crossorigin="use-credentials"` para que el manifest cargue en los previews con Deployment Protection.
 
 En local, el mismo pipeline completo es:
@@ -71,7 +71,7 @@ Los assets bajo `assets/` no llevan hash en el nombre. Si cambiás una imagen y 
 ## Pendientes
 
 - Golden tests de componentes. Por ahora solo hay tests de comportamiento.
-- Venta de entradas: «Comprar entradas» muestra un aviso. El código está marcado con `TODO(mutta)`. No hay grilla de entradas ni pulsera. El texto de la Experiencia General está junto a ese llamado, y el plano del predio está en Lugar.
+- Venta de entradas: «Comprar entradas», el header y la barra móvil abren `event.ticketsUrl` (TuEntrada) en una pestaña nueva. No hay grilla de entradas ni pulsera. La Experiencia General y el plano del predio están en la landing.
 - El isotipo provisorio vive en `assets/brand/isotipo.svg`. El wordmark es texto Montserrat Black.
 - Newsletter: valida el email y deja el estado en pendiente de integración. No envía datos a ningún servicio.
 - La muestra sonora del lineup solo alterna play/pausa. El mockup no incluye un archivo de audio.

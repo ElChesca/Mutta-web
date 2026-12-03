@@ -1,9 +1,16 @@
-import 'package:material_ui/material_ui.dart';
+import 'dart:math' as math;
+
+import 'package:flutter/widgets.dart';
 import 'package:mutta_web/core/layout/content_frame.dart';
 import 'package:mutta_web/core/theme/mutta_theme.dart';
 import 'package:mutta_web/core/widgets/brand_text.dart';
 import 'package:mutta_web/core/widgets/section_heading.dart';
 import 'package:mutta_web/data/models/event_content.dart';
+
+/// Recorte nativo del afiche (438×270). No se estira por encima de eso.
+const double _mellinoAspect = 438 / 270;
+const _mellinoMaxWidth = 438.0;
+const _stackAt = 760.0;
 
 class LineupSection extends StatelessWidget {
   const new({required this.lineup, super.key});
@@ -14,20 +21,7 @@ class LineupSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final viewport = context.viewport;
-    final artists = [
-      for (final artist in lineup.support)
-        _Artist(
-          time: artist.time,
-          name: artist.name,
-          detail: artist.style,
-        ),
-      _Artist(
-        time: lineup.headliner.time,
-        name: lineup.headliner.name,
-        detail: lineup.headliner.tags,
-        badge: lineup.headliner.badge,
-      ),
-    ];
+    final headliner = lineup.headliner;
     return ContentFrame(
       child: Padding(
         padding: EdgeInsets.symmetric(vertical: viewport.sectionPadding),
@@ -40,14 +34,10 @@ class LineupSection extends StatelessWidget {
               subtitle: lineup.intro.isEmpty ? null : lineup.intro,
             ),
             SizedBox(height: viewport.headingGap),
-            for (var i = 0; i < artists.length; i++) ...[
-              if (i > 0)
-                Divider(
-                  height: tokens.spacing.xxl,
-                  thickness: 1,
-                  color: tokens.borderGhost,
-                ),
-              artists[i],
+            _HeadlinerFeature(headliner: headliner),
+            if (lineup.support.isNotEmpty) ...[
+              SizedBox(height: tokens.spacing.xxl),
+              _SupportOrder(artists: lineup.support),
             ],
           ],
         ),
@@ -56,73 +46,244 @@ class LineupSection extends StatelessWidget {
   }
 }
 
-class _Artist extends StatelessWidget {
-  const new({
-    required this.time,
-    required this.name,
-    required this.detail,
-    this.badge,
-  });
+class _HeadlinerFeature extends StatelessWidget {
+  const new({required this.headliner});
 
-  final String time;
-  final String name;
-  final String detail;
-  final String? badge;
+  final Headliner headliner;
 
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    final compact = context.viewport.compact;
-    final nameStyle = compact ? BrandRole.headlineSm : BrandRole.headlineMd;
-    final copy = Column(
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final stacked = constraints.maxWidth < _stackAt;
+        final room = constraints.maxWidth;
+        final photoWidth = math.min(
+          _mellinoMaxWidth,
+          stacked ? room : room * 0.42,
+        );
+        final photo = headliner.image.isEmpty
+            ? null
+            : _HeadlinerPhoto(
+                asset: headliner.image,
+                alt: headliner.imageAlt,
+                width: photoWidth,
+              );
+        final copy = _HeadlinerCopy(headliner: headliner);
+        if (photo == null) {
+          return copy;
+        }
+        if (stacked) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              photo,
+              SizedBox(height: tokens.spacing.lg),
+              copy,
+            ],
+          );
+        }
+        return Row(
+          children: [
+            photo,
+            SizedBox(width: tokens.spacing.xl),
+            Expanded(child: copy),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _HeadlinerPhoto extends StatelessWidget {
+  const new({required this.asset, required this.alt, required this.width});
+
+  final String asset;
+  final String alt;
+  final double width;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final radius = BorderRadius.circular(tokens.radii.card);
+    return Semantics(
+      label: alt,
+      image: true,
+      child: ClipRRect(
+        borderRadius: radius,
+        child: SizedBox(
+          width: width,
+          child: AspectRatio(
+            aspectRatio: _mellinoAspect,
+            child: Image.asset(
+              asset,
+              fit: BoxFit.cover,
+              filterQuality: FilterQuality.high,
+              excludeFromSemantics: true,
+              gaplessPlayback: true,
+              errorBuilder: (context, error, stackTrace) {
+                return ColoredBox(color: context.tokens.surfaceElevated);
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _HeadlinerCopy extends StatelessWidget {
+  const new({required this.headliner});
+
+  final Headliner headliner;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final colors = context.colors;
+    final badge = headliner.badge;
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        BrandText(name, role: nameStyle),
-        if (detail.isNotEmpty) ...[
-          SizedBox(height: tokens.spacing.xs),
+        SizedBox(
+          width: tokens.spacing.xl,
+          height: 2,
+          child: ColoredBox(color: colors.primary),
+        ),
+        if (badge.isNotEmpty) ...[
+          SizedBox(height: tokens.spacing.md),
+          BrandText(badge, role: BrandRole.kicker, color: colors.primary),
+        ],
+        SizedBox(height: tokens.spacing.sm),
+        _ArtistName(name: headliner.name),
+        if (headliner.tags.isNotEmpty) ...[
+          SizedBox(height: tokens.spacing.md),
           BrandText(
-            detail,
-            role: BrandRole.bodySm,
-            color: context.colors.onSurfaceVariant,
+            headliner.tags,
+            role: BrandRole.bodyMd,
+            color: colors.onSurfaceVariant,
+          ),
+        ],
+        if (headliner.time.isNotEmpty) ...[
+          SizedBox(height: tokens.spacing.sm),
+          BrandText(
+            headliner.time,
+            role: BrandRole.kicker,
+            color: colors.onSurface,
           ),
         ],
       ],
     );
-    final when = BrandText(
-      time,
-      role: BrandRole.labelMd,
-      color: context.colors.onSurfaceVariant,
-    );
-    final mark = badge;
-    if (compact) {
-      return Column(
+  }
+}
+
+class _ArtistName extends StatelessWidget {
+  const new({required this.name});
+
+  final String name;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = artistNameStyle(compact: context.viewport.compact);
+    final markSize = (style.fontSize ?? 40) * 0.32;
+    final words = name.trim().split(RegExp(r'\s+'));
+    return Semantics(
+      header: true,
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          when,
-          SizedBox(height: tokens.spacing.sm),
-          copy,
-          if (mark != null && mark.isNotEmpty) ...[
-            SizedBox(height: tokens.spacing.sm),
-            BrandText(
-              mark,
-              role: BrandRole.labelMd,
-              color: context.colors.primary,
+          for (var i = 0; i < words.length; i++)
+            Text.rich(
+              TextSpan(
+                text: words[i].toUpperCase(),
+                style: style,
+                children: [
+                  if (i == words.length - 1)
+                    WidgetSpan(
+                      alignment: PlaceholderAlignment.top,
+                      child: Text(
+                        '™',
+                        style: style.copyWith(
+                          fontSize: markSize,
+                          height: 1,
+                          letterSpacing: 0,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
             ),
-          ],
         ],
-      );
-    }
-    return Row(
+      ),
+    );
+  }
+}
+
+class _SupportOrder extends StatelessWidget {
+  const new({required this.artists});
+
+  final List<SupportArtist> artists;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final stacked = constraints.maxWidth < _stackAt;
+        final tiles = [
+          for (final artist in artists) _SupportAct(artist: artist),
+        ];
+        if (stacked) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (var i = 0; i < tiles.length; i++) ...[
+                if (i > 0) SizedBox(height: tokens.spacing.xl),
+                tiles[i],
+              ],
+            ],
+          );
+        }
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (var i = 0; i < tiles.length; i++) ...[
+              if (i > 0) SizedBox(width: tokens.spacing.xl),
+              Expanded(child: tiles[i]),
+            ],
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _SupportAct extends StatelessWidget {
+  const new({required this.artist});
+
+  final SupportArtist artist;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final colors = context.colors;
+    final nameRole = context.viewport.compact
+        ? BrandRole.headlineSm
+        : BrandRole.headlineMd;
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SizedBox(width: 180, child: when),
-        Expanded(child: copy),
-        if (mark != null && mark.isNotEmpty)
+        BrandText(artist.time, role: BrandRole.kicker, color: colors.primary),
+        SizedBox(height: tokens.spacing.sm),
+        BrandText(artist.name, role: nameRole),
+        if (artist.style.isNotEmpty) ...[
+          SizedBox(height: tokens.spacing.xs),
           BrandText(
-            mark,
-            role: BrandRole.labelMd,
-            color: context.colors.primary,
+            artist.style,
+            role: BrandRole.bodyMd,
+            color: colors.onSurfaceVariant,
           ),
+        ],
       ],
     );
   }
