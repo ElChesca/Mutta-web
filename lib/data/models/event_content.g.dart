@@ -18,6 +18,9 @@ EventContent _$EventContentFromJson(Map<String, dynamic> json) => EventContent(
   gallery: GalleryContent.fromJson(json['gallery'] as Map<String, dynamic>),
   tagline: TaglineContent.fromJson(json['tagline'] as Map<String, dynamic>),
   location: LocationContent.fromJson(json['location'] as Map<String, dynamic>),
+  experience: ExperienceContent.fromJson(
+    json['experience'] as Map<String, dynamic>,
+  ),
   faq: FaqContent.fromJson(json['faq'] as Map<String, dynamic>),
   footer: FooterContent.fromJson(json['footer'] as Map<String, dynamic>),
 );
@@ -33,6 +36,7 @@ Map<String, dynamic> _$EventContentToJson(EventContent instance) =>
       'gallery': instance.gallery.toJson(),
       'tagline': instance.tagline.toJson(),
       'location': instance.location.toJson(),
+      'experience': instance.experience.toJson(),
       'faq': instance.faq.toJson(),
       'footer': instance.footer.toJson(),
     };
@@ -255,6 +259,26 @@ TaglineContent _$TaglineContentFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$TaglineContentToJson(TaglineContent instance) =>
     <String, dynamic>{'lead': instance.lead, 'mark': instance.mark};
 
+ExperienceContent _$ExperienceContentFromJson(Map<String, dynamic> json) =>
+    ExperienceContent(
+      place: json['place'] as String,
+      question: json['question'] as String,
+      lead: json['lead'] as String,
+      title: json['title'] as String,
+      subtitle: json['subtitle'] as String,
+      body: json['body'] as String,
+    );
+
+Map<String, dynamic> _$ExperienceContentToJson(ExperienceContent instance) =>
+    <String, dynamic>{
+      'place': instance.place,
+      'question': instance.question,
+      'lead': instance.lead,
+      'title': instance.title,
+      'subtitle': instance.subtitle,
+      'body': instance.body,
+    };
+
 LocationContent _$LocationContentFromJson(Map<String, dynamic> json) =>
     LocationContent(
       eyebrow: json['eyebrow'] as String,
@@ -267,6 +291,7 @@ LocationContent _$LocationContentFromJson(Map<String, dynamic> json) =>
       mapTitle: json['mapTitle'] as String,
       mapSubtitle: json['mapSubtitle'] as String,
       mapCta: json['mapCta'] as String,
+      mapZoomCta: json['mapZoomCta'] as String,
       notes: (json['notes'] as List<dynamic>)
           .map((e) => InfoNote.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -285,6 +310,7 @@ Map<String, dynamic> _$LocationContentToJson(LocationContent instance) =>
       'mapTitle': instance.mapTitle,
       'mapSubtitle': instance.mapSubtitle,
       'mapCta': instance.mapCta,
+      'mapZoomCta': instance.mapZoomCta,
       'notes': instance.notes.map((e) => e.toJson()).toList(),
       'dressLabel': instance.dressLabel,
       'dressTitle': instance.dressTitle,

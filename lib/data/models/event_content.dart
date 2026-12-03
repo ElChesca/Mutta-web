@@ -14,6 +14,7 @@ class EventContent {
     required this.gallery,
     required this.tagline,
     required this.location,
+    required this.experience,
     required this.faq,
     required this.footer,
   });
@@ -29,6 +30,7 @@ class EventContent {
   final GalleryContent gallery;
   final TaglineContent tagline;
   final LocationContent location;
+  final ExperienceContent experience;
   final FaqContent faq;
   final FooterContent footer;
 
@@ -291,6 +293,30 @@ class TaglineContent {
 }
 
 @JsonSerializable(explicitToJson: true)
+class ExperienceContent {
+  const new({
+    required this.place,
+    required this.question,
+    required this.lead,
+    required this.title,
+    required this.subtitle,
+    required this.body,
+  });
+
+  factory fromJson(Map<String, dynamic> json) =>
+      _$ExperienceContentFromJson(json);
+
+  final String place;
+  final String question;
+  final String lead;
+  final String title;
+  final String subtitle;
+  final String body;
+
+  Map<String, dynamic> toJson() => _$ExperienceContentToJson(this);
+}
+
+@JsonSerializable(explicitToJson: true)
 class LocationContent {
   const new({
     required this.eyebrow,
@@ -301,6 +327,7 @@ class LocationContent {
     required this.mapTitle,
     required this.mapSubtitle,
     required this.mapCta,
+    required this.mapZoomCta,
     required this.notes,
     required this.dressLabel,
     required this.dressTitle,
@@ -318,6 +345,7 @@ class LocationContent {
   final String mapTitle;
   final String mapSubtitle;
   final String mapCta;
+  final String mapZoomCta;
   final List<InfoNote> notes;
   final String dressLabel;
   final String dressTitle;

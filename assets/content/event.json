@@ -135,15 +135,24 @@
         "text": "San Luis · Puertas 17:00 hs"
       }
     ],
-    "mapImage": "assets/images/map.webp",
-    "mapAlt": "Mapa",
+    "mapImage": "assets/images/plano-predio.webp",
+    "mapAlt": "Plano del predio MUTTÖ en Boxes Potrero de los Funes: Experiencia General al centro, Experiencia Mellino con escenario y Barra Mellino, Escenario 2 en el muelle, zona de auspiciantes, zona de hidratación, Experiencia Corral, Experiencia Bodegón de Oro, puesto bodegón, Corral Vinos, barra, caja, food, baños, ingreso, estacionamiento Boxes e ingreso a mesas.",
     "mapTitle": "Boxes Potrero de los Funes",
     "mapSubtitle": "San Luis",
     "mapCta": "Cómo llegar",
+    "mapZoomCta": "Ampliar plano",
     "notes": [],
     "dressLabel": "",
     "dressTitle": "",
     "dressChip": ""
+  },
+  "experience": {
+    "place": "Potrero de los Funes, San Luis.",
+    "question": "¿Todavía no sabés qué entrada elegir?",
+    "lead": "Hoy te presentamos la Experiencia General y todo lo que incluye.",
+    "title": "Experiencia General",
+    "subtitle": "El corazón de MUTTÖ.",
+    "body": "Un espacio para disfrutar del sunset, descubrir activaciones de marcas, recorrer barras de tragos y vinos, explorar propuestas gastronómicas, llevarte fotos y vivir los mejores shows en vivo."
   },
   "faq": {
     "eyebrow": "Preguntas",

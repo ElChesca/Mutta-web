@@ -7,6 +7,7 @@ import 'package:mutta_web/core/widgets/mutta_button.dart';
 import 'package:mutta_web/data/providers.dart';
 import 'package:mutta_web/features/landing/logic/external_link.dart';
 import 'package:mutta_web/features/landing/presentation/widgets/closing_band.dart';
+import 'package:mutta_web/features/landing/presentation/widgets/experience_section.dart';
 import 'package:mutta_web/features/landing/presentation/widgets/facts_section.dart';
 import 'package:mutta_web/features/landing/presentation/widgets/gallery_section.dart';
 import 'package:mutta_web/features/landing/presentation/widgets/hero_section.dart';
@@ -154,6 +155,11 @@ class _LandingPageState extends ConsumerState<LandingPage> {
                                     location: event.location,
                                     onOpenMap: () => _open(event.event.mapsUrl),
                                   ),
+                                ),
+                                ExperienceSection(
+                                  experience: event.experience,
+                                  cta: event.hero.primaryCta,
+                                  onTickets: _tickets,
                                 ),
                                 ClosingBand(
                                   title: event.footer.quote,

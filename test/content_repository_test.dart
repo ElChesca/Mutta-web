@@ -27,6 +27,13 @@ void main() {
       isNot(contains('pulsera')),
     );
     expect(content.event.startsAt.toUtc(), DateTime.utc(2026, 12, 19, 20));
+    expect(content.location.mapImage, 'assets/images/plano-predio.webp');
+    expect(content.location.mapAlt, contains('Experiencia Mellino'));
+    expect(content.location.mapZoomCta, 'Ampliar plano');
+    expect(content.experience.title, 'Experiencia General');
+    expect(content.experience.subtitle, 'El corazón de MUTTÖ.');
+    expect(content.experience.question, contains('entrada'));
+    expect(content.experience.body, contains('shows en vivo'));
     expect(content.footer.legal, contains('MUTTÖ'));
     expect(content.footer.sponsors, containsAll(['Corona', 'Aperol']));
     expect(content.footer.producers, contains('Puerto Chapas'));
