@@ -71,7 +71,7 @@ Los assets bajo `assets/` no llevan hash en el nombre. Si cambiás una imagen y 
 ## Pendientes
 
 - Golden tests de componentes. Por ahora solo hay tests de comportamiento.
-- Venta de entradas: «Comprar entradas» muestra un aviso. El código está marcado con `TODO(mutta)`. No hay sección de entradas, experiencias ni pulsera.
+- Venta de entradas: «Comprar entradas» muestra un aviso. El código está marcado con `TODO(mutta)`. No hay grilla de entradas ni pulsera. El texto de la Experiencia General está junto a ese llamado, y el plano del predio está en Lugar.
 - El isotipo provisorio vive en `assets/brand/isotipo.svg`. El wordmark es texto Montserrat Black.
 - Newsletter: valida el email y deja el estado en pendiente de integración. No envía datos a ningún servicio.
 - La muestra sonora del lineup solo alterna play/pausa. El mockup no incluye un archivo de audio.
@@ -86,5 +86,5 @@ Los assets bajo `assets/` no llevan hash en el nombre. Si cambiás una imagen y 
 - Las tarjetas usan radio 24 y los anidados 16, según la sección de formas del design system.
 - Los labels y los botones van en mayúsculas. Los títulos quedan en la caja del texto.
 - La compra sigue siendo un placeholder.
-- A pedido de Fede, no se muestran entradas, experiencias ni pulsera.
+- A pedido de Fede, no se muestran la grilla de entradas ni la pulsera del mockup. El plano del predio y el texto de la Experiencia General se sumaron después, desde las publicaciones.
 - El isotipo es un SVG provisorio, fácil de reemplazar en `assets/brand/isotipo.svg`.
