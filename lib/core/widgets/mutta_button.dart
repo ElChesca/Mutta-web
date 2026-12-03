@@ -12,6 +12,7 @@ class MuttaButton extends StatelessWidget {
     this.trailingIcon,
     this.expand = false,
     this.padding,
+    this.hint,
     super.key,
   });
 
@@ -22,6 +23,7 @@ class MuttaButton extends StatelessWidget {
   final IconData? trailingIcon;
   final bool expand;
   final EdgeInsetsGeometry? padding;
+  final String? hint;
 
   @override
   Widget build(BuildContext context) {
@@ -117,7 +119,7 @@ class MuttaButton extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           if (icon != null) ...[
-            Icon(icon, size: metrics.iconMd),
+            ExcludeSemantics(child: Icon(icon, size: metrics.iconMd)),
             SizedBox(width: spacing.sm),
           ],
           Flexible(
@@ -129,15 +131,19 @@ class MuttaButton extends StatelessWidget {
           ),
           if (trailingIcon != null) ...[
             SizedBox(width: spacing.sm),
-            Icon(trailingIcon, size: metrics.iconMd),
+            ExcludeSemantics(child: Icon(trailingIcon, size: metrics.iconMd)),
           ],
         ],
       ),
     );
 
-    if (!expand) {
-      return button;
+    final sized = expand
+        ? SizedBox(width: double.infinity, child: button)
+        : button;
+    final announced = hint;
+    if (announced == null) {
+      return sized;
     }
-    return SizedBox(width: double.infinity, child: button);
+    return Semantics(hint: announced, child: sized);
   }
 }

@@ -37,26 +37,23 @@ const _accentButton = Color.fromRGBO(246, 163, 76, 0.28);
 const _accentHalo = Color.fromRGBO(246, 163, 76, 0.18);
 const _accentWash = Color.fromRGBO(246, 163, 76, 0.14);
 
-// Cielo del hero, de arriba hacia abajo. El sol entra opaco
-// (#F6A34C al 28% sobre #141118 = #533A27): un alpha en el
-// gradiente interpola el naranja puro y deja una banda.
-// Las paradas samplean una curva suave: noche, agua, sol tenue, noche.
-const _skyHorizon = Color(0xFF533A27);
-
+// Cielo del hero, de arriba hacia abajo. Las paradas son opacas:
+// un alpha en el gradiente interpola el naranja puro y deja una banda.
+// La curva sigue el afiche: hora azul, sol en el horizonte, noche.
 const _heroSky = <Color>[
   _base,
-  Color(0xFF18141D),
-  Color(0xFF201A27),
-  Color(0xFF282031),
-  _subtle,
-  Color(0xFF362932),
-  Color(0xFF49342B),
-  _skyHorizon,
-  Color(0xFF4E3626),
-  Color(0xFF402E22),
-  Color(0xFF2F231E),
-  Color(0xFF20181B),
-  Color(0xFF151218),
+  Color(0xFF16141F),
+  Color(0xFF1C1830),
+  Color(0xFF241E38),
+  Color(0xFF2C2644),
+  Color(0xFF3A2E3C),
+  Color(0xFF5A3832),
+  Color(0xFF7A4632),
+  Color(0xFF6A3E2E),
+  Color(0xFF4A3028),
+  Color(0xFF2E221E),
+  Color(0xFF1C1618),
+  Color(0xFF151216),
   _base,
 ];
 
@@ -689,6 +686,81 @@ TextStyle taglineMarkStyle({required bool compact}) {
     weight: FontWeight.w800,
     height: 1.25,
     tracking: 0.08,
+    color: _cream,
+  );
+}
+
+/// Rótulo del afiche: mayúsculas, tracking amplio.
+TextStyle kickerStyle({required bool compact, required Color color}) {
+  return _montserrat(
+    size: compact ? 12 : 13,
+    weight: FontWeight.w600,
+    height: 1.35,
+    tracking: 0.32,
+    color: color,
+  );
+}
+
+/// Nombre del headliner, estrecho y pesado como el afiche.
+TextStyle artistNameStyle({required bool compact}) {
+  return _montserrat(
+    size: compact ? 44 : 68,
+    weight: FontWeight.w900,
+    height: 0.92,
+    tracking: -0.04,
+    color: _cream,
+  );
+}
+
+double experienceWordmarkSize({required bool compact}) {
+  return compact ? 56 : 84;
+}
+
+TextStyle experienceQuestionStyle({required bool compact}) {
+  return _montserrat(
+    size: compact ? 18 : 22,
+    weight: FontWeight.w600,
+    height: 1.3,
+    tracking: 0.02,
+    color: _cream,
+  );
+}
+
+TextStyle experienceTitleStyle({required bool compact}) {
+  return _montserrat(
+    size: compact ? 26 : 44,
+    weight: FontWeight.w800,
+    height: 1.05,
+    tracking: compact ? 0.06 : 0.12,
+    color: _accent,
+  );
+}
+
+TextStyle experienceSubtitleStyle({required bool compact}) {
+  return _montserrat(
+    size: compact ? 13 : 16,
+    weight: FontWeight.w600,
+    height: 1.35,
+    tracking: 0.2,
+    color: _cream,
+  );
+}
+
+TextStyle experienceBodyStyle({required bool compact}) {
+  return _montserrat(
+    size: compact ? 12 : 14,
+    weight: FontWeight.w500,
+    height: 1.65,
+    tracking: 0.1,
+    color: _cream,
+  );
+}
+
+TextStyle experienceLeadStyle({required bool compact, bool emphasis = false}) {
+  return _inter(
+    size: compact ? 15 : 16,
+    weight: emphasis ? FontWeight.w600 : FontWeight.w400,
+    height: 1.5,
     color: _cream,
   );
 }

@@ -61,15 +61,18 @@ class SiteHeader extends ConsumerWidget {
                         SizedBox(width: tokens.spacing.md),
                       ],
                     if (desktop)
-                      MuttaButton(label: chrome.buyLabel, onPressed: onBuy)
+                      MuttaButton(
+                        label: chrome.buyLabel,
+                        icon: muttaIcon('open_in_new'),
+                        hint: 'Se abre en una pestaña nueva',
+                        onPressed: onBuy,
+                      )
                     else
                       IconButton(
                         tooltip: open
                             ? chrome.closeMenuLabel
                             : chrome.openMenuLabel,
-                        onPressed: ref
-                            .read(mobileMenuProvider.notifier)
-                            .toggle,
+                        onPressed: ref.read(mobileMenuProvider.notifier).toggle,
                         icon: Icon(
                           muttaIcon(open ? 'close' : 'menu'),
                           color: context.colors.onSurface,
@@ -189,7 +192,13 @@ class MobileChrome extends StatelessWidget {
           tokens.spacing.margin,
           tokens.spacing.sm + safe,
         ),
-        child: MuttaButton(label: cta, expand: true, onPressed: onBuy),
+        child: MuttaButton(
+          label: cta,
+          icon: muttaIcon('open_in_new'),
+          hint: 'Se abre en una pestaña nueva',
+          expand: true,
+          onPressed: onBuy,
+        ),
       ),
     );
   }

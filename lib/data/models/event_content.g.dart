@@ -68,6 +68,7 @@ EventInfo _$EventInfoFromJson(Map<String, dynamic> json) => EventInfo(
   instagramUrl: json['instagramUrl'] as String,
   instagramHandle: json['instagramHandle'] as String,
   mapsUrl: json['mapsUrl'] as String,
+  ticketsUrl: json['ticketsUrl'] as String,
 );
 
 Map<String, dynamic> _$EventInfoToJson(EventInfo instance) => <String, dynamic>{
@@ -77,6 +78,7 @@ Map<String, dynamic> _$EventInfoToJson(EventInfo instance) => <String, dynamic>{
   'instagramUrl': instance.instagramUrl,
   'instagramHandle': instance.instagramHandle,
   'mapsUrl': instance.mapsUrl,
+  'ticketsUrl': instance.ticketsUrl,
 };
 
 NavItem _$NavItemFromJson(Map<String, dynamic> json) =>
@@ -267,6 +269,8 @@ ExperienceContent _$ExperienceContentFromJson(Map<String, dynamic> json) =>
       title: json['title'] as String,
       subtitle: json['subtitle'] as String,
       body: json['body'] as String,
+      image: json['image'] as String,
+      imageAlt: json['imageAlt'] as String,
     );
 
 Map<String, dynamic> _$ExperienceContentToJson(ExperienceContent instance) =>
@@ -277,6 +281,8 @@ Map<String, dynamic> _$ExperienceContentToJson(ExperienceContent instance) =>
       'title': instance.title,
       'subtitle': instance.subtitle,
       'body': instance.body,
+      'image': instance.image,
+      'imageAlt': instance.imageAlt,
     };
 
 LocationContent _$LocationContentFromJson(Map<String, dynamic> json) =>

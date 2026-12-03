@@ -69,6 +69,7 @@ class EventInfo {
     required this.instagramUrl,
     required this.instagramHandle,
     required this.mapsUrl,
+    required this.ticketsUrl,
   });
 
   factory fromJson(Map<String, dynamic> json) => _$EventInfoFromJson(json);
@@ -79,6 +80,7 @@ class EventInfo {
   final String instagramUrl;
   final String instagramHandle;
   final String mapsUrl;
+  final String ticketsUrl;
 
   Map<String, dynamic> toJson() => _$EventInfoToJson(this);
 }
@@ -301,6 +303,8 @@ class ExperienceContent {
     required this.title,
     required this.subtitle,
     required this.body,
+    required this.image,
+    required this.imageAlt,
   });
 
   factory fromJson(Map<String, dynamic> json) =>
@@ -312,6 +316,8 @@ class ExperienceContent {
   final String title;
   final String subtitle;
   final String body;
+  final String image;
+  final String imageAlt;
 
   Map<String, dynamic> toJson() => _$ExperienceContentToJson(this);
 }
