@@ -156,11 +156,7 @@ class _LandingPageState extends ConsumerState<LandingPage> {
                                     onOpenMap: () => _open(event.event.mapsUrl),
                                   ),
                                 ),
-                                ExperienceSection(
-                                  experience: event.experience,
-                                  cta: event.hero.primaryCta,
-                                  onTickets: _tickets,
-                                ),
+                                ExperienceSection(experience: event.experience),
                                 ClosingBand(
                                   title: event.footer.quote,
                                   cta: event.hero.primaryCta,
